@@ -28,7 +28,7 @@ Use port 5432: Prisma migrations need a direct connection, not PgBouncer (6432).
 
 1. In App Platform, create an app from GitHub: `snapshot-labs/split-delegation`, branch `main`, autodeploy on, source directory `/`, region New York. App Platform builds it from the root `Dockerfile`.
 2. Name the web service `api`, with HTTP port 8080 and size `apps-s-1vcpu-1gb-fixed`, 1 instance.
-3. In the app's settings, add the environment variable `POSTGRES_PRISMA_URL`, encrypted, scope run time.
+3. In the app's settings, add the environment variables `POSTGRES_PRISMA_URL` and `BROVIDER_API_KEY` (the `split-delegation` API key of brovider), encrypted, scope run time.
 4. Add a job named `nightly`, from the same repository and branch, source directory `/packages/api`, scheduled `0 0 * * *` UTC, size `apps-s-1vcpu-0.5gb`, with:
    - Run command: `node -e "fetch(process.env.APP_URL + '/api/v1/nightly').then((r) => console.log('nightly', r.status))"`
    - Environment variable `APP_URL`, scope run time, value `${APP_URL}`

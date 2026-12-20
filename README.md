@@ -262,6 +262,8 @@ Note
 
 The `indexer` package reads the registry events on Ethereum and Gnosis with `eth_getLogs` and writes them to the Postgres database at `POSTGRES_PRISMA_URL`, resuming from the last block it stored. It uses `https://rpc.snapshot.org/1` and `https://rpc.snapshot.org/100`; set `ETH_RPC_URL` or `GNOSIS_RPC_URL` to use another RPC, which must serve `eth_getLogs` over 1,000 blocks on Ethereum and 10,000 on Gnosis. Its progress is served on `/metrics`, port 3000 for Ethereum and 3001 for Gnosis.
 
+Set `BROVIDER_API_KEY` to the `split-delegation` API key of brovider (created on snapshot.box, Settings, API keys) so brovider counts the requests of the indexer and the API as ours. It is sent as an `x-api-key` header, and the indexer never sends it to an RPC other than `rpc.snapshot.org`.
+
 ```sh
 cd packages/indexer
 bun install

@@ -1,7 +1,9 @@
 import { ChainConfig } from './types'
 
 export default {
-  rpc: process.env.GNOSIS_RPC_URL || 'https://rpc.snapshot.org/100',
+  rpc:
+    process.env.GNOSIS_RPC_URL ||
+    'https://rpc.snapshot.org/100?client=split-delegation',
   chainId: 100,
   shortName: 'gno',
   finality: 20,
